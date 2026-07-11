@@ -14,11 +14,11 @@ Four skills, one plugin:
 ## Install
 
 ```
-/plugin marketplace add <your-github-username>/design-dev-bridge
+/plugin marketplace add hirokimu/design-dev-bridge
 /plugin install design-dev-bridge@kimura-skills
 ```
 
-> Replace `<your-github-username>` with your GitHub handle. The `owner/repo` shorthand works for GitHub repositories.
+> The `owner/repo` shorthand works for GitHub repositories.
 
 Once installed, the skills are invoked as `/design-dev-bridge:figma-to-code`, etc., or auto-triggered by Claude when a task matches.
 
