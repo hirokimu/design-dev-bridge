@@ -1,0 +1,13 @@
+{
+  "name": "kimura-skills",
+  "owner": {
+    "name": "Hironobu Kimura"
+  },
+  "plugins": [
+    {
+      "name": "design-dev-bridge",
+      "source": "./",
+      "description": "Figma ↔ code (both directions), design handoff integration, and design-system documentation — 4 skills."
+    }
+  ]
+}
