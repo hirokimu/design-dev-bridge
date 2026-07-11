@@ -6,7 +6,16 @@
     "name": "Hironobu Kimura",
     "url": "https://www.emotionale.jp"
   },
-  "homepage": "https://github.com/hirokimu/design-dev-bridge",
   "repository": "https://github.com/hirokimu/design-dev-bridge",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "keywords": [
+    "figma",
+    "design-system",
+    "design-to-code",
+    "code-to-figma",
+    "design-tokens",
+    "design-handoff",
+    "frontend",
+    "ui"
+  ]
 }
