@@ -42,6 +42,17 @@ Standalone skills are invoked as `/figma-to-code` (no namespace prefix).
 - **write-design-system-doc** is deliberately local-only: it never sends your code to any third-party service.
 - Each skill ships with `evals/evals.json` documenting its intended trigger cases.
 
+## Attribution
+
+The **write-design-system-doc** skill is a modified derivative of Google's
+DESIGN.md format and the [`stitch-skills`](https://github.com/google-labs-code/stitch-skills)
+project (the `extract-design-md` skill), which are licensed under the Apache
+License 2.0. It has been substantially rewritten by this project's author.
+
+This project is **not affiliated with, endorsed by, or an official product of
+Google**. "Google" and "Stitch" are trademarks of Google LLC, used here only to
+identify the upstream source. See [`NOTICE`](./NOTICE) for details.
+
 ## License
 
-[MIT](./LICENSE)
+[Apache License 2.0](./LICENSE). See [`NOTICE`](./NOTICE) for attribution.

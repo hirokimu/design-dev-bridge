@@ -3,6 +3,20 @@ name: write-design-system-doc
 description: Extract a project's design system from its existing implementation into a single normative DESIGN.md — the reference that keeps downstream AI-generated screens and components on-brand — and audit whether the implementation still conforms to it. Reads real tokens (color, typography, radius, spacing, shadow, motion, breakpoints, icons) and component specs from the codebase and writes them as a machine-readable frontmatter + normative-prose two-layer file; keeps no copy of implementation HTML/CSS (references `source` instead) so drift stays detectable. Runs fully local — no third-party plugin/MCP/SaaS that could send code outside. Use whenever a user wants to document a design system, write out design tokens, generate or update a DESIGN.md, keep AI generation aligned to the brand, or audit an implementation against its design rules. Trigger phrases: 'create a DESIGN.md', 'document our design system', 'extract the design tokens', 'keep AI output on-brand', 'update design.md', 'audit whether the implementation follows the design rules'. 日本語トリガー: 「DESIGN.md を作って」「デザインシステムをドキュメント化して」「デザイントークンを書き出して」「AI生成をブランドに揃えたい」「design.md を更新して」「実装がデザイン規約に従ってるか監査して」、または明示的に "DESIGN.md" と言わなくてもデザインシステムの記述・棚卸し・参照ファイル化・準拠チェックの話題が出たとき。既存実装からのデザインシステム抽出・文書化・ドリフト監査でコード側が関わる場面全般で使う。
 ---
 
+<!--
+  This skill is a MODIFIED derivative of Google's DESIGN.md format and the
+  "stitch-skills" project (extract-design-md skill):
+  https://github.com/google-labs-code/stitch-skills
+  Original licensed under the Apache License, Version 2.0.
+
+  Changes by Hironobu Kimura: substantially rewritten in Japanese; removed the
+  Stitch `x:`-namespaced token layout in favor of a flat top-level frontmatter;
+  added the source-referencing (no HTML/CSS copy) drift-detection model, the
+  Known Deviations backlog, and the local-only (no third-party MCP/SaaS) audit
+  workflow. Not affiliated with or endorsed by Google. "Google"/"Stitch" are
+  trademarks of Google LLC, used only for factual attribution.
+-->
+
 # write-design-system-doc
 
 プロジェクトの視覚的デザインシステムを 1 つの `DESIGN.md` に記述し、必要なら実装がそれに従っているかを監査する。下流の AI 生成（画面・コンポーネント）を「自分たちのブランド」に縛るための **normative（規範）な参照ファイル** を作るのが目的であって、デザインそのものを生成するスキルではない。
