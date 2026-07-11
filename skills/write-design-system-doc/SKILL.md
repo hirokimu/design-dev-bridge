@@ -9,12 +9,16 @@ description: Extract a project's design system from its existing implementation 
   https://github.com/google-labs-code/stitch-skills
   Original licensed under the Apache License, Version 2.0.
 
-  Changes by Hironobu Kimura: substantially rewritten in Japanese; removed the
-  Stitch `x:`-namespaced token layout in favor of a flat top-level frontmatter;
-  added the source-referencing (no HTML/CSS copy) drift-detection model, the
-  Known Deviations backlog, and the local-only (no third-party MCP/SaaS) audit
-  workflow. Not affiliated with or endorsed by Google. "Google"/"Stitch" are
-  trademarks of Google LLC, used only for factual attribution.
+  Changes by Hironobu Kimura: substantially rewritten and restructured in
+  Japanese; kept a flat frontmatter but made the token schema vendor-neutral
+  (no Material/Tailwind-style role vocabularies — the project's own token
+  names) and added provenance (source / generatedAt) plus shadows, motion,
+  breakpoints, and icons as first-class tokens; added an audit mode
+  (`--audit`), the source-referencing (no HTML/CSS copy) drift-detection
+  model, the Known Deviations ledger, and a local-only (no third-party
+  MCP/SaaS) workflow — dropping Stitch's MCP push-back integration. Not
+  affiliated with or endorsed by Google. "Google"/"Stitch" are trademarks of
+  Google LLC, used only for factual attribution.
 -->
 
 # write-design-system-doc
