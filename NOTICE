@@ -1,17 +1,12 @@
 design-dev-bridge
 Copyright 2026 Hironobu Kimura
 
-This product includes the "write-design-system-doc" skill, which is a
-modified/adapted derivative of Google's DESIGN.md format and the
-"stitch-skills" project (specifically the extract-design-md skill):
+This product includes material derived from the "stitch-skills" project
+(the "extract-design-md" skill):
+https://github.com/google-labs-code/stitch-skills
+Copyright Google LLC
+Licensed under the Apache License, Version 2.0.
 
-  https://github.com/google-labs-code/stitch-skills
-
-The original work is licensed under the Apache License, Version 2.0.
-The skill has been substantially rewritten and modified by this project's
-author; see skills/write-design-system-doc/SKILL.md for details of the
-changes.
-
-This project is not affiliated with, endorsed by, or an official product
-of Google. "Google" and "Stitch" are trademarks of Google LLC and are
-used here only for factual identification of the upstream source.
+The derived skill ("write-design-system-doc") has been substantially
+modified. See the notice at the top of its SKILL.md for a summary of
+changes. This project is not affiliated with or endorsed by Google.
