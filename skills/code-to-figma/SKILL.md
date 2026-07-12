@@ -66,7 +66,7 @@ Figma への書き込み系ツールは、対応する公式スキルを **先�
 
 **新規ファイルに起こすのか、既存ファイルに反映するのか**を必ず確認する。
 
-- 既存ファイル: ユーザーから Figma URL（fileKey / nodeId）を受け取る。`CLAUDE.md`・`README.md`・`figma.config.json`・Code Connect ファイル（存在すれば）等から既存の Figma 参照を自動探索してもよい。
+- 既存ファイル: ユーザーから Figma URL（fileKey / nodeId）を受け取る。`CLAUDE.md`・`DESIGN.md`・`README.md`・`figma.config.json`・Code Connect ファイル（存在すれば）等から既存の Figma 参照を自動探索してもよい。
 - 新規ファイル: `figma-create-new-file` スキルをロードしてから `create_new_file`。
 
 判断がつかなければユーザーに聞く。

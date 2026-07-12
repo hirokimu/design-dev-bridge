@@ -42,7 +42,7 @@ URLからfileKeyとnodeIdを抽出して `get_design_context` および `get_scr
 
 プロジェクトのドキュメントからFigma URLを自動探索する。以下を順に確認する。
 
-1. `CLAUDE.md`（プロジェクトルートおよびサブディレクトリ）
+1. `CLAUDE.md`, `DESIGN.md`,（プロジェクトルートおよびサブディレクトリ）
 2. `README.md`
 3. `figma.config.json`、`.figma` 等の設定ファイル
 4. `docs/` ディレクトリ内のドキュメント
