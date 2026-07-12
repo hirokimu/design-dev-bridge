@@ -33,7 +33,7 @@ For design engineers, engineers implementing from designs, and designers who now
 
 ```
 /plugin marketplace add hirokimu/design-dev-bridge
-/plugin install design-dev-bridge@kimura-skills
+/plugin install design-dev-bridge@hirokimu
 ```
 
 Skills also work standalone: copy a skill folder into `~/.claude/skills/` (global) or `.claude/skills/` (per-project).

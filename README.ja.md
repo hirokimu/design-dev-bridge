@@ -33,7 +33,7 @@ Figma ⇄ コードの境界をまたぐための Claude Code スキル集。デ
 
 ```
 /plugin marketplace add hirokimu/design-dev-bridge
-/plugin install design-dev-bridge@kimura-skills
+/plugin install design-dev-bridge@hirokimu
 ```
 
 各スキルは単体でも使えます。スキルのフォルダを `~/.claude/skills/`(グローバル)か `.claude/skills/`(プロジェクト単位)にコピーしてください。
