@@ -1,13 +1,13 @@
 ---
 name: handoff-to-code
-description: "Implement a design HANDOFF BUNDLE (Claude Design export, Figma Make output, or generated component code + CSS + README + prototype + assets) into an existing codebase — reconciling the handoff's self-contained implementation (inline SVGs, literal CSS, ad-hoc markup) onto the project's design system: real components, tokens, utility classes, icon library — instead of pasting it as-is. Use when the user has a handoff / bundle / zip / folder of design-generated code and wants it built into the project. Differs from figma-to-code (which starts from a Figma URL): this starts from a code+asset bundle and treats it as a DRAFT to reconcile, not final code. Trigger phrases: 'implement this handoff', 'integrate this Claude Design / Figma Make output', 'build this bundle into the codebase', 'wire up this generated component code'. 日本語トリガー: 「このハンドオフを実装して」「Claude Design/Figma Make の出力を組み込んで」「この bundle/zip をコードベースに入れて」「生成されたコンポーネントコードを組み込んで」、またはハンドオフのバンドルを示して実装を求めたとき。"
+description: "Implement a Claude Design HANDOFF BUNDLE (README + component code + CSS + prototype + assets) into an existing codebase — reconciling the handoff's self-contained implementation (inline SVGs, literal CSS, ad-hoc markup) onto the project's design system: real components, tokens, utility classes, icon library — instead of pasting it as-is. Use when the user has a Claude Design handoff bundle and wants it built into the project. Differs from figma-to-code (which starts from a Figma URL): this starts from Claude Design's code+asset bundle and treats it as a DRAFT to reconcile, not final code. Trigger phrases: 'implement this Claude Design handoff', 'integrate this Claude Design output', 'build this Claude Design bundle into the codebase'. 日本語トリガー: 「このClaude Designのハンドオフを実装して」「Claude Designの出力を組み込んで」「このClaude Designのbundleをコードベースに入れて」、またはClaude Designのハンドオフバンドルを示して実装を求めたとき。"
 ---
 
 # Handoff to Code — ハンドオフ実装スキル（オーケストレーション）
 
 > **Language**: Ask the user any clarifying questions, present plans, and write confirmations in the language the user is currently using — regardless of the language this skill is written in. Mirror the user's language.
 
-デザインハンドオフの**バンドル**（Claude Design の書き出し・Figma Make の生成コード等：README＋コンポーネントコード＋CSS＋プロトタイプ＋アセット/スクショ、または生成されたコンポーネントコード一式）を、**既存のコードベースへ実装する**作業の進め方を統括する。
+Claude Designのハンドオフの**バンドル**（README＋コンポーネントコード＋CSS＋プロトタイプ＋アセット/スクショ）を、**既存のコードベースへ実装する**作業の進め方を統括する。
 
 ## 大前提: ハンドオフは「下書き／参照」であって最終コードではない
 

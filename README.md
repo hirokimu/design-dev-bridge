@@ -1,33 +1,42 @@
 # design-dev-bridge
 
-Claude Code skills for working across the Figma ⇄ code boundary. Built by [a design engineer](https://github.com/hirokimu) for daily use in real client and product work — shared as it evolves, not as a finished product.
+Claude Code skills for working across the Figma ⇄ code boundary.
 
-For design engineers, engineers implementing from designs, and designers who now touch code.
+Target users:
+- Designers who manage a design system in Figma and also touch frontend implementation
+- Engineers implementing from Figma
+- Teams bringing Figma and Claude Code into their design workflow
 
-**日本語版 → [README.ja.md](./README.ja.md)**
+Built by the author for daily use in real work — performance is not guaranteed, and large breaking changes are possible.
+
+**日本語 → [README.ja](./README.ja.md)**
 
 ## Skills
 
 ### `figma-to-code`
-**Pain:** Implementing from a screenshot gets you "visually close" — guessed tokens, missing variants, hand-drawn SVG icons that only resemble the design system's.
-**Does:** Reads the Figma file itself — component structure, variants, variables/styles, Auto Layout — and maps it onto the codebase's existing tokens, components, and conventions. Implements each component's full variant/property set, not just what appears in the design. Asks permission before touching anything outside the frontend, with a reversible mock-data fallback. Verification checks icon identity and typography tokenization — a matching screenshot is not the finish line.
+A skill that keeps implementation from Figma (via the Figma MCP) mapped as faithfully as possible onto the existing design tokens and components. Prevents one-off, localized implementations.
+Use case: when you want to reflect a design change or a newly added screen from Figma into the code with AI.
 
 ### `code-to-figma`
-**Pain:** Production outgrows the Figma file. Redrawing screens by hand produces raw frames that ignore the component library — and design keeps iterating on stale artboards.
-**Does:** Reconstructs implemented components and screens in Figma, reusing the existing library (components, variables, styles) instead of drawing primitives — with a hard componentization gate before any hand-built frame. Handles split library/screen files with an explicit publish handoff, and maps CSS's effective vertical spacing (gap + margins) onto Auto Layout's single-gap model correctly. Verifies spacing by measurement, not by eye.
+The reverse of figma-to-code. When exporting a design implemented in code into Figma, it maps onto the existing design tokens and components as faithfully as possible. It also makes design-system changes such as adding component variants, and prompts the user through flows like re-publishing the library.
+Use case: when you want to reflect a screen you implemented in code first back into Figma.
 
 ### `handoff-to-code`
-**Pain:** Handoff bundles (Claude Design exports, Figma Make output) are deliberately self-contained — inline SVGs, literal CSS, ad-hoc markup. Paste them in and the codebase grows a parallel implementation that looks right and belongs to nothing.
-**Does:** Treats the bundle as a draft and reconciles it onto the project's design system: inline SVGs → the icon library, literal CSS → tokens and utility classes, raw markup → real components. The prototype — not the generated code — is the source of truth for appearance. Verifies with measured computed-style diffs against the prototype, plus a reconciliation audit for leftovers.
+A skill that improves the accuracy of reflecting a Claude Design handoff file into code. It reconciles against the project's AI-agent documentation and design system so the prototype is implemented faithfully.
+
+Use case: when you register a Figma design system into Claude Design, design a batch of screens for new features, and then reflect them into code.
 
 ### `write-design-system-doc`
-**Pain:** The design system exists only in code. No normative reference, so AI output drifts off-brand and hand-written docs rot immediately.
-**Does:** Extracts tokens (color, typography, spacing, radius, shadows, motion, breakpoints, icons) and component norms from the codebase into a single `DESIGN.md` — machine-readable frontmatter + normative prose. Keeps no HTML/CSS copies (references `source` paths), so drift stays detectable. `--audit` mode checks the implementation against the doc and reports deviations with `file:line`. Fully local — no third-party MCP/SaaS in the path.
+A skill that analyzes the design system already implemented in a project's codebase and writes it out as a `DESIGN.md` for AI agents.
+Runs standalone without using any other MCP/SaaS.
+Has an audit mode that checks for drift between an existing `DESIGN.md` and the code.
+Based on [stitch-skills](https://github.com/google-labs-code/stitch-skills).
+
+Use case: when introducing an AI-first workflow into an existing project.
 
 ## Requirements
 
-- `figma-to-code` and `code-to-figma` require the Figma MCP server; `code-to-figma` delegates Figma assembly to Figma's official skills (`figma-use`, `figma-generate-design`, etc.). Code Connect is used only if present — never required.
-- `handoff-to-code` and `write-design-system-doc` work with Claude Code's standard file access alone.
+- `figma-to-code` and `code-to-figma` require the Figma MCP. Code Connect is not required.
 
 ## Install
 
@@ -35,19 +44,8 @@ For design engineers, engineers implementing from designs, and designers who now
 /plugin marketplace add hirokimu/design-dev-bridge
 /plugin install design-dev-bridge@hirokimu
 ```
-
-Skills also work standalone: copy a skill folder into `~/.claude/skills/` (global) or `.claude/skills/` (per-project).
-
-## Principles
-
-- **Dogfooded.** Used in real work; rough edges get fixed when they cut me.
-- **Local-first.** Codebase reading uses Claude Code's standard file access only.
-- **Your system is the schema.** Adapts to the project's token vocabulary — no forced Material/Tailwind role names.
-- **Evolving.** Breaking changes possible while the workflow itself is still being worked out.
-
-Issues welcome, in English or Japanese.
+Copying a skill folder into ~/.claude/skills/ also works.
 
 ## License
 
-Apache-2.0 — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
-`write-design-system-doc` is derived from Google's [stitch-skills](https://github.com/google-labs-code/stitch-skills).
+Apache-2.0 - see [LICENSE](./LICENSE), [NOTICE](./NOTICE)
