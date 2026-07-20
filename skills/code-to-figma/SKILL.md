@@ -85,6 +85,7 @@ Figma が、**デザインシステム用ファイル**（コンポーネント�
 把握すること:
 
 - **構造・レイアウト**: コンポーネントの入れ子、繰り返し描画（リスト）、flex/grid のレイアウト意図
+- **要素個別の幅・サイズ制約（横方向のサイジング意図）を要素ごとに拾う**: 各要素（特にボタン・入力・カード等のコンポーネント）が、コード上で **固定幅**（`w-40`・`w-[200px]`・`width: 200px`）／**親いっぱい**（`w-full`・`flex-1`・`flex-grow`・`self-stretch`・`width:100%`）／**内容ぴったり**（既定のインライン・`w-fit`・`w-auto`）のどれで振る舞うか、および `min-width`（`min-w-*`）・`max-width`（`max-w-*`）の制約を記録する。これは Figma の Auto Layout 子のサイジング（`layoutSizingHorizontal` = FIXED/FILL/HUG）と `minWidth`/`maxWidth` に一対一で写像される（Step 4「インスタンス個別の幅・サイズ制約の反映」）。**コンポーネントのインスタンスを再利用すると、この横サイジングは元コンポーネント既定（多くは HUG）のまま引き継がれ、コード側の個別指定が失われやすい**（＝「ボタンが Figma 上で hug のまま／固定幅や w-full が効かない」の主因）。共通再利用で合う横 padding とは別に、幅指定はインスタンスごとに必ず拾うこと。高さ側（`h-full`・`min-h-*`・`max-h-*`）も同様に必要なら拾う。
 - **縦方向のスペーシングは「隣接要素間の実効 px」で捉える**: CSS の縦間隔は、コンテナの `gap` と、要素ごとの `margin`（`mt-*`/`mb-*`・`space-y-*`・globals.css の見出しの `mb` 等）の**合算・相殺**で決まる。「コンテナの gap だけ」を見ても実際の間隔にはならない。隣り合う要素の組ごとに「実際に描画される px」を算出する（＝ gap ＋ 上要素の margin-bottom ＋ 下要素の margin-top、collapse に注意）。そのうえで、各間隔が **container の gap 由来か／要素個別の margin 由来か**を区別して記録する（この区別が Step 4 の Auto Layout への写像で必須になる）。横方向（幅・左右 padding）はコンポーネントの共通再利用で合いやすいが、縦方向は画面ごとに margin 構成が異なるため、必ず対象画面自身の実効値を出すこと。
 - **状態・バリアント**: props 分岐（`variant`/`size`/`type`、boolean 等）、hover/disabled 等の状態、空・ローディング・エラー、レスポンシブ差分。コード上で使っていないバリアントも Figma 側で網羅するかは計画で確認する
 - **トークン由来かリテラルか**: 色・スペーシング・タイポ・radius・shadow が、命名されたトークン（プロジェクトのトークン定義元: Tailwind 設定／CSS 変数／テーマ／トークン JSON 等）に由来するのか直書きかを区別する。これが Figma 側で Variable/Style にバインドするかの判断材料になる
@@ -179,6 +180,40 @@ Auto Layout の構築、トークン／Style へのバインド、Variant セッ
 
 - clone を起点にしたら、**対象画面自身の CSS から縦間隔を再計算し、全コンテナの gap／padding を上書きする**こと。差し替え・削除だけで済ませない。
 - **「横が合っている＝縦も合っている」は成り立たない。** 横は共通コンポーネントの再利用で合い、縦は画面ごとに異なる margin 合算なので、別途 Step 5 で数値検証する（下記）。
+
+### インスタンス個別の幅・サイズ制約の反映（width / min-width / max-width・よくある罠）
+
+「ボタン等のコンポーネントが Figma 上で hug のまま作られ、コード側の固定幅・`w-full`・`max-w-*` が効かない」は頻出の失敗。**コンポーネントのインスタンスを再利用すると、横方向のサイジングは元コンポーネント既定（多くは HUG）を引き継ぎ、コード側のインスタンス個別指定が反映されない**のが原因。委譲先スキルに組み立てを任せる場合も、**インスタンスごとに Step 2 で拾った横サイジング意図を明示的に当てさせる**（既定任せにしない）。
+
+**写像のルール（code → Figma）:**
+
+| コード側の指定 | Figma の Auto Layout 子 | 設定 |
+|---|---|---|
+| 固定幅（`w-40`・`w-[200px]`・`width:200px`） | **FIXED** | `layoutSizingHorizontal = "FIXED"` にしてから `resize(w, h)` で幅を当てる |
+| 親いっぱい（`w-full`・`flex-1`・`self-stretch`・`width:100%`） | **FILL** | `layoutSizingHorizontal = "FILL"`（親が Auto Layout であることが前提） |
+| 内容ぴったり（既定インライン・`w-fit`・`w-auto`） | **HUG** | `layoutSizingHorizontal = "HUG"`（既定。明示不要なことが多い） |
+| `min-w-*`（`min-w-[120px]`） | 下限制約 | `node.minWidth = 120`（HUG/FIXED/FILL と独立） |
+| `max-w-*`（`max-w-xs` 等） | 上限制約 | `node.maxWidth = 320`（HUG のまま上限まで伸び、超えたら折返し/クリップ） |
+
+**要点・注意:**
+
+- **`layoutSizingHorizontal` はノードを Auto Layout の親に `appendChild` した後でしか設定できない**（親コンテキストが必要）。生成順に注意し、親へ入れてから当てる。
+- **FILL は親が Auto Layout のときだけ効く。** 素フレームの中に置くと親いっぱいにならない。`w-full` を再現したいなら親を Auto Layout にする。
+- **`minWidth`/`maxWidth` は FIXED/FILL/HUG と独立**に働く。`max-w-xs` のボタンは HUG のまま上限に達するまで内容ぴったりで伸び、上限で頭打ちになる——このケースは「HUG＋`maxWidth`」であって FIXED ではない。取り違えない。
+- **内部 padding をいじって幅を偽装しない。** コンポーネントの内部構造は保ち、インスタンスの**サイジングプロパティ**で幅を作る。
+- 高さも同型（`layoutSizingVertical` / `minHeight` / `maxHeight`）。`h-full`・`min-h-*`・`max-h-*` があれば同様に当てる。
+
+```js
+// inst を Auto Layout の親へ appendChild した後に:
+// 固定幅（w-[200px]）
+inst.layoutSizingHorizontal = "FIXED";
+inst.resize(200, inst.height);
+// 親いっぱい（w-full） ※親が Auto Layout であること
+inst.layoutSizingHorizontal = "FILL";
+// 上限・下限（HUG/FIXED/FILL と併用可）
+inst.minWidth = 120;   // min-w-[120px]
+inst.maxWidth = 320;   // max-w-xs
+```
 
 ### 生成先ページの取り違え（`figma.currentPage` リセット・よくある罠）
 
@@ -276,6 +311,7 @@ Step 1-c で**分離構成**と判明し、かつデザインシステム側に*
 - **生成先ページの検証（複数フレーム時は必須）**: 対象ページの `children.length` が期待枚数か確認し、**ページ単位のスクショ**（`get_screenshot` にページ node id）で全フレームが揃っているか目視する。個別ノード ID のスクショは所属ページに関係なく撮れるため、それだけで完了扱いにしない（`figma.currentPage` リセットで別ページに作られていても気づけない。Step 4「生成先ページの取り違え」参照）
 - **視覚的一致**: 色・フォント・レイアウトが実装と一致しているか
 - **縦方向スペーシングの数値検証（クローン起点なら必須）**: 見た目の確認だけで済ませない（スクリーンショット目視ではマージンのズレは見落としやすい）。隣接要素間の縦間隔を**実測**し（各コンテナの `itemSpacing`＋`padding`、または子ノードの y 座標差）、Step 2 で算出したコードの実効 px と**数値で突き合わせる**。特に既存フレームを clone して作った場合、gap がクローン元のまま残っているのが典型なので、**全隣接ペアを確認**する。ズレていれば、Step 4 の写像ルール（gap への margin 足し込み・padding 化・フレーム分割）で修正して再検証する。
+- **幅・サイズ制約の反映**: 各インスタンスの `layoutSizingHorizontal`（FIXED/FILL/HUG）と `minWidth`/`maxWidth` が、コード側の width/min-width/max-width と一致しているか。特に**ボタン等のコンポーネントインスタンスが既定 HUG のまま放置され、コードの固定幅・`w-full`・`max-w-*` が反映されていない**ケースを洗い出す（`findAll` で `INSTANCE` を走査し、対応するコードの幅指定と突き合わせる）。スクショ目視では幅の取り違え（HUG と max-width 付き HUG など）を見落としやすいので、プロパティ値で確認する。
 - **バリアント網羅**: コードで把握した全バリアント／状態が Figma 側にも揃っているか
 - **トークンのバインド（有無でなく役割の正しさ）**: リテラルで置くべきでない値が Variable/Style にバインドされているか（ハードコードが残っていないか）に加え、**当てた Variable の役割が正しいか**（`border` を当てるべき所に同値の `input` を掴んでいないか等）。値一致は正誤を隠すため、スクショ目視でなくバインド先の変数名／役割で確認する。
 - **差し替えアイコンの色**: コンポーネント内で `swapComponent` したアイコンが、コードの意図色になっているか（差し替え元アイコンの色が残っていないか）。上記「コンポーネント内のアイコンを差し替えるときの色」を参照
